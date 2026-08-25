@@ -1,23 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import NewComponent from "./NewComponent";
+import Card from "./Card";
+import Btn from "./Btn";
+import Comment from './Comment'
+import './App.css'
+import { useRef } from "react";
+
 
 function App() {
+
+  let user = {
+    name: 'Hello Kitty',
+    text: 'I hope you enjoy learning React!'
+
+  }
+
+  const inputRef = useRef(null);
+
+  function focusIyput(params) {
+    inputRef.current.focus()
+    
+  }
+  return (
+    <>
+    <input ref={inputRef}/>
+    <button onClick={focusIyput}>Focus</button>
+    </>
+  )
+
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {/* <Comment user={user}/> */}
+   
+
     </div>
   );
 }
